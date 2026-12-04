@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SalaoVerse · ลองใช้แอป</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8F1;--card:#fff;--ink:#262626;--mute:#6E6A66;--line:#E8E2DB;--o:#F26A2E;--b:#58B7F5;--p:#E5487A;--g:#2FAE7A;--v:#8E6CF0;--seat:#E8E2DB;--seatx:#C4BDB5;--page:#EFE6DC;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B1A19;--card:#262524;--ink:#F5F1EC;--mute:#B3ADA8;--line:#3A3836;--seat:#3A3836;--seatx:#57534F;--page:#0F0E0E}}
+:root[data-theme="dark"]{--bg:#1B1A19;--card:#262524;--ink:#F5F1EC;--mute:#B3ADA8;--line:#3A3836;--seat:#3A3836;--seatx:#57534F;--page:#0F0E0E}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;height:100%;background:var(--page);color:var(--ink);font-family:"Prompt","Noto Sans Thai",system-ui,sans-serif;line-height:1.5}
+#app{width:100%;max-width:430px;height:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden}
+@media(min-width:500px){#app{height:min(860px,100%);margin:auto;border-radius:36px;box-shadow:0 20px 60px rgba(0,0,0,.25)}body{display:flex}}
+#view{flex:1;overflow-y:auto;padding:20px 18px 12px}
+h1,h2,h3,p{margin:0}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.logo{width:48px;height:48px;border-radius:50%;background:var(--o);color:#262626;display:grid;place-items:center;font-weight:800;font-size:22px}
+.brand b{font-size:22px;display:block;line-height:1.2}.brand small{color:var(--mute)}
+.ban{width:100%;text-align:left;font:inherit;border:0;background:var(--o);color:#262626;border-radius:20px;padding:16px 18px;cursor:pointer;margin-bottom:18px}
+.ban b{font-size:18px;display:block}
+h2{font-size:20px;font-weight:700;margin:6px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.tile{font:inherit;font-weight:700;color:#262626;border:0;border-radius:20px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-size:15px;transition:transform .15s}
+.tile:active{transform:scale(.94)}.tile i{font-style:normal;font-size:34px;line-height:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.card small,.mute{color:var(--mute)}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.top h1{font-size:22px}
+.back{font:inherit;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.btn{font:inherit;font-weight:700;border:0;border-radius:99px;background:var(--ink);color:var(--bg);padding:12px 22px;min-height:44px;cursor:pointer}
+.btn.o{background:var(--o);color:#262626}.btn.g{background:var(--g);color:#262626}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{font:inherit;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chip.on{background:var(--o);border-color:var(--o);color:#262626;font-weight:700}
+.floors{display:flex;gap:8px;margin-bottom:8px}
+.seats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.seat{font:inherit;font-size:12px;aspect-ratio:1;border:0;border-radius:10px;background:var(--seat);color:var(--mute);cursor:pointer}
+.seat.x{background:var(--seatx);cursor:not-allowed}.seat.me{background:var(--g);color:#262626;font-weight:700}
+.ok{background:rgba(47,174,122,.18);border:2px solid var(--g);border-radius:16px;padding:12px 14px;margin:10px 0}
+.step{display:flex;gap:12px;align-items:center;padding:8px 0;color:var(--mute)}
+.step i{width:26px;height:26px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+.step.d{color:var(--ink)}.step.d i{background:var(--g);border-color:var(--g);color:#262626}
+.step.c{color:var(--ink);font-weight:700}.step.c i{border-color:var(--o);color:var(--ink)}
+textarea{width:100%;font:inherit;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:10px 12px;min-height:90px;resize:none}
+.map{height:150px;border-radius:16px;background:repeating-linear-gradient(45deg,var(--seat) 0 10px,var(--bg) 10px 20px);position:relative;overflow:hidden;margin:8px 0}
+.pin{position:absolute;left:58%;top:32%;width:20px;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--p);animation:drop .5s both}
+@keyframes drop{from{transform:translateY(-30px) rotate(-45deg);opacity:0}}
+.road{position:absolute;left:8%;right:8%;top:50%;height:6px;background:var(--mute);border-radius:3px}
+.bus{position:absolute;top:calc(50% - 18px);left:8%;background:var(--b);color:#262626;font-weight:800;border-radius:10px;padding:4px 10px;font-size:13px;animation:run 12s linear infinite}
+@keyframes run{to{left:78%}}
+.stop{position:absolute;top:calc(50% - 7px);width:20px;height:20px;border-radius:50%;background:var(--card);border:4px solid var(--ink)}
+.bub{max-width:82%;padding:10px 14px;border-radius:18px 18px 18px 4px;background:var(--card);border:1px solid var(--line);margin:8px 0;animation:in .3s both}
+.bub.me{margin-left:auto;background:var(--o);color:#262626;border:0;border-radius:18px 18px 4px 18px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.row{display:flex;gap:8px;margin-top:10px}.row input{flex:1;font:inherit;border:2px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);padding:10px 16px;min-height:44px;min-width:0}
+.vote{font:inherit;width:100%;display:flex;justify-content:space-between;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer;min-height:44px}
+.vote.on{border-color:var(--v)}
+nav{display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{font:inherit;font-size:13px;border:0;background:none;color:var(--mute);min-width:64px;min-height:48px;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+nav button i{font-style:normal;font-size:22px;line-height:1.2}nav button.on{color:var(--ink);font-weight:700}
+#toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap;max-width:90%}
+#toast.on{opacity:1}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.bus,.pin,.bub{animation:none}.bus{left:40%}}
+.chip:disabled{opacity:.4;cursor:not-allowed}.vote:disabled{opacity:.45;cursor:not-allowed}
+.idc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.idh{background:var(--o);color:#262626;display:flex;gap:12px;align-items:center;padding:14px 16px}.idh .logo{background:#262626;color:#FFF8F1}
+.idb{display:flex;gap:14px;padding:16px;align-items:center}.av{width:72px;height:72px;border-radius:18px;background:var(--v);color:#262626;display:grid;place-items:center;font-size:34px;font-weight:800;flex:none}.idn{font-size:20px;font-weight:700;line-height:1.3}
+.qrw{display:flex;gap:14px;align-items:center;padding:0 16px 16px}.qr{width:132px;height:132px;background:#fff;padding:8px;border-radius:12px;flex:none;margin-top:8px}.qr svg{width:100%;height:100%;display:block}
+.cd{display:flex;justify-content:space-between;align-items:center;gap:8px}.bdg{background:var(--o);color:#262626;font-weight:700;border-radius:99px;padding:4px 12px;white-space:nowrap}
+.mem{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.mem span{background:var(--seat);border-radius:99px;padding:2px 10px;font-size:13px}
+.mid{display:block;width:100%;font:inherit;color:var(--ink);margin-bottom:8px;min-height:44px}
+.row{flex-wrap:wrap}.bub small{color:var(--mute)}
+.paper{background:#fff;color:#262626;border:1px solid #cfc8c0;border-radius:6px;padding:18px 16px;font-size:14px;line-height:1.7;margin-bottom:10px}.paper .sg{display:flex;justify-content:space-between;gap:8px;border-top:1px dashed #bbb;padding-top:6px;margin-top:6px}.vote span{text-align:left}
+</style>
+</head>
+<body>
+<div id="app"><div id="view"></div><nav id="nav"></nav><div id="toast" role="status"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const S={bk:[{lib:0,d:1,slot:13,room:0,owner:"66312399",m:["66312399","66312345","66312377"],in:false}],rm:{d:0,lib:0,slot:null,room:null,ids:[]},att:{},tch:false,sd:null,inv:[["สมชาย",0,"ไปเล่นเกมด้วยกันไหม ยังขาดอีก 2 คน"],["มานี",1,"ไปจิตอาสาด้วยกัน"],["ปิติ",2,"ชวนเพื่อนร่วมค่าย"]],ask:{},rq:{form:false,code:"",name:"",saved:null},busy:false,cm:{f:"all",t:"talk",txt:"",price:"",open:null,cin:{},posts:[{id:1,who:"ปิติ",t:"talk",text:"ใครมีสรุปแคลคูลัส 1 บ้างครับ ขอแชร์หน่อย",likes:3,liked:false,cm:[["มานี","มีค่ะ เดี๋ยวส่งให้"],["สมชาย","ขอด้วยครับ"]]},{id:2,who:"มานี",t:"sell",text:"หนังสือฟิสิกส์ทั่วไป สภาพดี มีไฮไลต์นิดหน่อย",price:"150",likes:1,liked:false,cm:[]},{id:3,who:"สมชาย",t:"sell",text:"เครื่องคิดเลข Casio fx-991 ใช้งานปกติ",price:"250",likes:0,liked:false,cm:[["ปิติ","ลดได้ไหมครับ"]]},{id:4,who:"ชมรมดนตรี",t:"talk",text:"รับสมาชิกใหม่ มีใครสนใจมาลองซ้อมด้วยกันไหม",likes:5,liked:false,cm:[]}]},tab:"home",scr:null,floor:2,seat:null,booked:false,req:-1,cat:null,txt:"",pin:false,rep:-1,joined:{},vote:null,chat:[["b","สวัสดี น้องเสลาเองนะ ถามเรื่องมหาวิทยาลัยหรือเรื่องอื่น ๆ ได้เลย หรือกดหัวข้อด้านล่างเพื่อไปยังบริการ"]]};
+const NAME="สมหญิง ใจดี",SID="66312345",FAC="คณะวิทยาศาสตร์",MAJ="สาขาวิทยาการคอมพิวเตอร์";
+const TILES=[["กิจกรรม","🎉","var(--o)","act"],["จองที่นั่ง","💺","var(--b)","seat"],["ห้องกลุ่ม","🚪","var(--o)","room"],["เช็กชื่อ","✅","var(--g)","att"],["ตารางเรียน","📚","var(--v)","sched"],["คำร้อง","📄","var(--p)","req"],["ปฏิทิน","🗓️","var(--g)","cal"],["แจ้งปัญหา","📣","var(--v)","rep"],["รถรับส่ง","🚌","var(--b)","bus"]];
+const DAYS=["อา","จ","อ","พ","พฤ","ศ","ส"];
+const TT={1:[["แคลคูลัส 1","09:00–12:00","SC2 ห้อง 301","อ.วิภา"],["การเขียนโปรแกรมเบื้องต้น","13:00–16:00","SC3 ห้อง 204","อ.ธนา"]],2:[["ฟิสิกส์ทั่วไป","09:00–12:00","SC1 ห้อง 105","อ.กมล"],["ภาษาอังกฤษเพื่อการสื่อสาร","13:00–15:00","HM ห้อง 402","อ.แอนน์"]],3:[["โครงสร้างข้อมูล","09:00–12:00","SC3 ห้อง 201","อ.ธนา"],["สถิติเบื้องต้น","13:00–15:00","SC2 ห้อง 302","อ.ศิริ"]],4:[["แคลคูลัส 1 (ปฏิบัติการ)","10:00–12:00","SC2 ห้อง 305","อ.วิภา"],["ฟิสิกส์ทั่วไป (ปฏิบัติการ)","13:00–16:00","LAB ฟิสิกส์","อ.กมล"]],5:[["การเขียนโปรแกรมเบื้องต้น (ปฏิบัติการ)","09:00–12:00","LAB คอมพิวเตอร์","อ.ธนา"],["กิจกรรมพัฒนานิสิต","14:00–16:00","หอประชุม","กองกิจการนิสิต"]]};
+const EXAMS=[["แคลคูลัส 1",9,"09:00–12:00"],["ฟิสิกส์ทั่วไป",12,"13:00–16:00"],["การเขียนโปรแกรมเบื้องต้น",16,"09:00–12:00"]];
+const EV=[["กิจกรรมเสลาเกม","สนามกีฬากลาง","ศุกร์นี้ 16:00"],["กิจกรรมจิตอาสา","กองกิจการนิสิต","เสาร์นี้ 09:00"],["กิจกรรมชมรมค่ายอาสาพัฒนา","ชมรมค่ายอาสาพัฒนา","อาทิตย์นี้ 08:30"]];
+const LIBS=["หอสมุดกลาง","หอสมุดคณะวิทยาศาสตร์","หอสมุดคณะวิศวกรรมศาสตร์"],RMS=[["ห้อง A",3],["ห้อง B",4],["ห้อง C",5],["ห้อง D",6]],SLOTS=[9,10,11,12,13,14,15,16];
+const TABS=[["home","🏠","หน้าหลัก"],["comm","💬","ชุมชน"],["ai","🤖","น้องเสลา"],["me","👤","ฉัน"]];
+const STEPS=["ส่งคำร้อง","อาจารย์ที่ปรึกษาลงนาม","คณบดีลงนาม","คณะที่สังกัดวิชารับเรื่อง"];
+const RSTEPS=["รับเรื่องแล้ว","กำลังแก้ไข","แก้ไขเสร็จ"];
+const CATS=["ไฟส่องสว่าง","ห้องน้ำ","ทางเดิน / ถนน","อื่น ๆ"];
+const VOTES=[["พุธ 17:00",3],["พฤหัส 18:00",7],["ศุกร์ 16:30",2]];
+const top=t=>`<div class="top"><button class="back" data-a="back" aria-label="ย้อนกลับ">←</button><h1>${t}</h1></div>`;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1800)}
+const taken=(f,i)=>(i*7+f*5)%11<4;
+const dow=()=>{const d=new Date().getDay();return d==0||d==6?1:d};
+const dt=n=>new Date(Date.now()+n*864e5).toLocaleDateString("th-TH",{day:"numeric",month:"short"});
+const dl=n=>new Date(Date.now()+n*864e5).toLocaleDateString("th-TH",{weekday:"short",day:"numeric",month:"short"});
+const qr=t=>{try{const q=qrcode(0,"M");q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return "<small>QR</small>"}};
+const cc=c=>`<div class="card"><b>${c[0]}</b><br><small>${c[1]} · ${c[2]} · ${c[3]}</small></div>`;
+const ec=e=>`<div class="card cd"><div><b>${e[0]}</b><br><small>${dt(e[1])} · ${e[2]}</small></div><span class="bdg">อีก ${e[1]} วัน</span></div>`;
+const tm=b=>`${b.slot}:00–${b.slot+1}:00`;
+function home(){const b=S.bk[0];return `<div class="brand"><div class="logo">S</div><div><b>SalaoVerse</b><small>Happy Campus Life · NU</small></div></div>
+<button class="ban" data-a="tab" data-v="ai"><b>สวัสดี น้องเสลาช่วยอะไรดี?</b>พิมพ์ถามได้เลย เช่น “จองที่นั่งห้องสมุด”</button>
+<h2>บริการทั้งหมด</h2><div class="grid">${TILES.map(t=>`<button class="tile" style="background:${t[2]}" data-a="go" data-v="${t[3]}"><i>${t[1]}</i>${t[0]}</button>`).join("")}</div>
+<h2>ตารางเรียนวันนี้</h2>${TT[dow()].map(cc).join("")}<h2>นับถอยหลังสอบ</h2>${EXAMS.map(ec).join("")}
+${b?`<h2>การจองห้องกลุ่ม</h2><button class="vote" data-a="go" data-v="room"><span>${LIBS[b.lib]} · ${RMS[b.room][0]}</span><b>${dl(b.d)} ${tm(b)}</b></button>`:""}`}
+function me(){return `<div class="top"><h1>บัตรนิสิต</h1></div><div class="idc"><div class="idh"><div class="logo">NU</div><div><b>มหาวิทยาลัยนเรศวร</b><br><small>Naresuan University</small></div></div><div class="idb"><div class="av">${NAME[0]}</div><div><div class="idn">${NAME}</div><div>รหัสนิสิต <b>${SID}</b></div><div>${FAC}</div><div>${MAJ}</div></div></div><div class="qrw"><div class="qr" role="img" aria-label="QR เข้าห้องสมุด">${qr("SALAOVERSE-LIB:"+SID)}</div><div><b>QR เข้าห้องสมุด</b><br><small>สแกนที่ประตูทางเข้า</small></div></div></div>`}
+function seat(){const f=S.floor;return top("จองที่นั่ง")+`<div class="floors">${[1,2,3,4].map(n=>`<button class="chip ${n==f?"on":""}" data-a="floor" data-v="${n}">ชั้น ${n}</button>`).join("")}</div>
+<p class="mute">ห้องสมุด ชั้น ${f} โซน B · แตะที่นั่งว่างเพื่อเลือก</p>
+<div class="seats">${Array.from({length:30},(_,i)=>{const x=taken(f,i)&&!(S.seat==i&&S.floor==f),me=S.seat==i&&S.floor==f;return `<button class="seat ${x?"x":""} ${me?"me":""}" ${x?"disabled":""} aria-label="ที่นั่ง ${i+1}" data-a="pick" data-v="${i}">${me?"✓":i+1}</button>`}).join("")}</div>
+${S.booked?`<div class="ok"><b>จองสำเร็จ</b><br>ชั้น ${S.floor} ที่นั่ง ${S.seat+1} · ระบบเช็กชื่ออัตโนมัติเมื่อเข้าใช้งาน</div><button class="btn ghost" data-a="cancel">ยกเลิกการจอง</button>`:`<button class="btn g" data-a="book" ${S.seat==null?"disabled":""}>ยืนยันการจอง</button>`}`}
+const RQT=[["ขอเปลี่ยนแปลงรายวิชา","กรอกรหัสและชื่อวิชา ระบบดึงข้อมูลส่วนตัวให้",1],["ขอใบรับรองสถานภาพนิสิต","เร็ว ๆ นี้",0],["ขอลาพักการศึกษา","เร็ว ๆ นี้",0],["ขอผ่อนผันค่าเทอม","เร็ว ๆ นี้",0]];
+function req(){const d=S.req,Q=S.rq,h=top("คำร้อง");
+if(d<0&&!Q.form)return h+`<p class="mute">เลือกรายการคำร้อง</p>`+RQT.map(r=>`<button class="vote" data-a="send" ${r[2]?"":"disabled"}><span><b>${r[0]}</b><br><small>${r[1]}</small></span><b>${r[2]?"เลือก":""}</b></button>`).join("");
+if(d<0)return h+`<div class="card"><b>ขอเปลี่ยนแปลงรายวิชา</b><br><small>ข้อมูลส่วนตัวดึงจากระบบอัตโนมัติ</small><div class="mem"><span>${NAME}</span><span>${SID}</span><span>${FAC}</span><span>${MAJ}</span></div></div><input id="rqc" class="mid card" placeholder="รหัสวิชา" aria-label="รหัสวิชา" value="${esc(Q.code)}"><input id="rqn" class="mid card" placeholder="ชื่อวิชา" aria-label="ชื่อวิชา" value="${esc(Q.name)}"><div class="row"><button class="btn ghost" data-a="rqback">ย้อนกลับ</button><button class="btn o" data-a="rqsave">บันทึกและสร้างเอกสาร</button></div>`;
+const v=Q.saved,sg=(t,ok,w)=>`<div class="sg"><span>${t}</span><span>${ok?"✓ "+w:"รอดำเนินการ"}</span></div>`;
+return h+`<div class="ok"><b>ระบบสร้างเอกสารคำร้องแล้ว</b></div><div class="paper" id="doc"><div style="text-align:center"><b>มหาวิทยาลัยนเรศวร</b><br>คำร้องขอเปลี่ยนแปลงรายวิชา</div><small>เลขที่ ${v.no} · วันที่ ${v.date}</small><p style="margin:8px 0">ข้าพเจ้า ${NAME} รหัสนิสิต ${SID} ${FAC} ${MAJ} มีความประสงค์ขอเปลี่ยนแปลงรายวิชา รหัสวิชา <b>${v.code}</b> ชื่อวิชา <b>${v.name}</b></p>${sg("นิสิต",1,"ลงนามอิเล็กทรอนิกส์")}${sg("อาจารย์ที่ปรึกษา",d>1,"ลงนามแล้ว")}${sg("คณบดี",d>2,"ลงนามแล้ว")}${sg("คณะที่สังกัดวิชา",d>3,"รับเรื่องแล้ว")}</div><button class="btn" data-a="pdf">ดาวน์โหลดเอกสาร PDF</button><h2>สถานะคำร้อง</h2><div class="card">${STEPS.map((x,i)=>`<div class="step ${i<d?"d":i==d?"c":""}"><i>${i<d?"✓":i+1}</i>${x}</div>`).join("")}</div>`+(d<STEPS.length?`<button class="btn" data-a="next">จำลอง: ขั้นตอนถัดไปอนุมัติ</button>`:`<div class="ok"><b>อนุมัติครบทุกขั้นตอน</b></div><button class="btn ghost" data-a="reset">ยื่นคำร้องใหม่</button>`)}
+function rep(){if(S.rep>=0){return top("แจ้งปัญหา")+`<div class="ok"><b>ได้รับเรื่องแล้ว</b><br>${S.cat||"อื่น ๆ"}${S.pin?" · ปักหมุดแล้ว":""}</div><div class="card">${RSTEPS.map((s,i)=>`<div class="step ${i<S.rep?"d":i==S.rep?"c":""}"><i>${i<S.rep?"✓":i+1}</i>${s}</div>`).join("")}</div>`+(S.rep<2?`<button class="btn" data-a="rnext">จำลอง: เจ้าหน้าที่อัปเดตสถานะ</button>`:`<button class="btn ghost" data-a="rreset">แจ้งเรื่องใหม่</button>`)}
+return top("แจ้งปัญหา")+`<p class="mute">เลือกประเภท</p><div class="chips">${CATS.map(c=>`<button class="chip ${S.cat==c?"on":""}" data-a="cat" data-v="${c}">${c}</button>`).join("")}</div>
+<textarea id="txt" placeholder="อธิบายปัญหาสั้น ๆ" aria-label="รายละเอียดปัญหา">${S.txt}</textarea>
+<div class="map">${S.pin?'<div class="pin"></div>':""}</div>
+<div class="row"><button class="btn ghost" data-a="pin">${S.pin?"ลบหมุด":"ปักหมุดตำแหน่ง"}</button><button class="btn o" data-a="submit" ${S.cat?"":"disabled"}>ส่งเรื่อง</button></div>`}
+const bkc=(b,i)=>{const own=b.owner==SID;return `<div class="card"><b>${LIBS[b.lib]} · ${RMS[b.room][0]}</b><br><small>${dl(b.d)} · ${tm(b)}</small><div class="mem">${b.m.map(x=>`<span>${x}${x==b.owner?" (ผู้จอง)":x==SID?" (คุณ)":""}</span>`).join("")}</div>${b.in?`<div class="ok"><b>เช็กอินแล้ว</b> · รหัสใช้งานห้อง <b>${b.code}</b><div class="qr" role="img" aria-label="QR ใช้งานห้อง">${qr("SALAOVERSE-ROOM:"+b.code)}</div></div>`:own?`<button class="btn o" data-a="checkin" data-v="${i}">เช็กอิน (จำลองถึงเวลาจอง)</button>`:`<small>ถูกเพิ่มโดย ${b.owner} · รอผู้จองเช็กอิน</small>`}</div>`};
+const ch=(on,a,v,t,x)=>`<button class="chip ${on?"on":""}" data-a="${a}" data-v="${v}" ${x?"disabled":""}>${t}</button>`;
+const rt=(l,r,d,s)=>(l*13+r*7+d*5+s*3)%5<2;
+function room(){const R=S.rm;let h=top("ห้องกลุ่ม");
+if(S.bk.length)h+="<h2>รายการจองของฉัน</h2>"+S.bk.map(bkc).join("");
+h+="<h2>จองห้องใหม่</h2><p class=\"mute\">วันที่</p><div class=\"chips\">"+[0,1,2,3,4].map(n=>ch(R.d==n,"rd",n,dl(n))).join("")+"</div><p class=\"mute\">ห้องสมุด</p><div class=\"chips\">"+LIBS.map((l,i)=>ch(R.lib==i,"rlib",i,l)).join("")+"</div><p class=\"mute\">เวลา</p><div class=\"chips\">"+SLOTS.map(t=>ch(R.slot==t,"rslot",t,t+":00",RMS.every((_,i)=>rt(R.lib,i,R.d,t)))).join("")+"</div>";
+if(R.slot!=null)h+="<h2>เลือกห้อง</h2>"+RMS.map((r,i)=>{const x=rt(R.lib,i,R.d,R.slot);return `<button class="vote ${R.room==i?"on":""}" data-a="rpick" data-v="${i}" ${x?"disabled":""}><span>${r[0]} · ${r[1]} คน</span><b>${x?"ไม่ว่าง":"ว่าง"}</b></button>`}).join("");
+if(R.room!=null){const n=RMS[R.room][1];h+=`<p class="mute">กรอกรหัสนิสิตผู้ใช้ห้องอีก ${n-1} คน (คุณคือผู้จอง ${SID})</p>`+Array.from({length:n-1},(_,i)=>`<input class="mid card" inputmode="numeric" maxlength="8" placeholder="รหัสนิสิตคนที่ ${i+2}" aria-label="รหัสนิสิตคนที่ ${i+2}" data-i="${i}" value="${R.ids[i]||""}">`).join("")+`<button class="btn g" data-a="rbook">ยืนยันการจอง</button>`}
+return h}
+function act(){return top("กิจกรรม")+EV.map((e,i)=>`<div class="card"><b>${e[0]}</b><br><small>${e[1]} · ${e[2]}</small><div class="row"><button class="btn ${S.joined[i]?"g":"o"}" data-a="join" data-v="${i}">${S.joined[i]?"เข้าร่วมแล้ว ✓":"เข้าร่วม"}</button><button class="btn ghost" data-a="invite" data-v="${i}">ชวนเพื่อน</button></div></div>`).join("")+`<h2>คำชวนจากเพื่อน</h2>`+S.inv.map(v=>{const k=v[0]+v[1];return `<div class="card"><b>${v[0]}</b> ชวนไป ${EV[v[1]][0]}<br><small>${v[2]}</small>${v[0]=="คุณ"?`<div class="mute">คำชวนของคุณ · รอเพื่อนกดขอไปด้วย</div>`:`<div class="row"><button class="btn ${S.ask[k]?"g":"o"}" data-a="ask2" data-v="${k}">${S.ask[k]?"ส่งคำขอแล้ว ✓":"ขอไปด้วย"}</button></div>`}</div>`}).join("")}
+function cal(){return top("ปฏิทิน")+`<h2>แผนวันนี้</h2>${TT[dow()].map(cc).join("")}<div class="card"><b>${EV[0][0]}</b><br><small>${EV[0][1]} · ${EV[0][2]}</small></div><h2>โหวตเวลานัดติว</h2>${VOTES.map((v,i)=>`<button class="vote ${S.vote==i?"on":""}" data-a="vote" data-v="${i}"><span>${v[0]}</span><b>${v[1]+(S.vote==i?1:0)} โหวต</b></button>`).join("")}`}
+const teacher=(d,L)=>`<h2>มุมอาจารย์ (ตัวอย่าง)</h2>`+L.map((c,i)=>`<div class="card"><b>${c[0]}</b>${[["มานี รักเรียน",1],["ปิติ ตั้งใจ",1],["วีระ มั่นคง",0],[NAME+" (คุณ)",S.att[d+"-"+i]?1:0]].map(r=>`<div class="step ${r[1]?"d":""}"><i>${r[1]?"✓":""}</i>${r[0]}${r[1]?"":" · ยังไม่เช็กชื่อ"}</div>`).join("")}</div>`).join("");
+function att(){const d=dow(),L=TT[d];return top("เช็กชื่อ")+`<p class="mute">วิชาตามตารางเรียนวันนี้ (โหมดทดลอง เช็กได้ทุกคาบ)</p>`+L.map((c,i)=>{const k=d+"-"+i,t=S.att[k];return `<div class="card"><b>${c[0]}</b><br><small>${c[1]} · ${c[2]} · ${c[3]}</small>${t?`<div class="ok"><b>เช็กชื่อแล้ว ${t}</b><br>ส่งถึงอาจารย์ผู้สอนแล้ว</div>`:`<div class="row"><button class="btn g" data-a="att" data-v="${k}">เช็กชื่อ</button></div>`}</div>`}).join("")+`<button class="btn ghost" data-a="tch">${S.tch?"ซ่อน":"ดู"}หน้าจออาจารย์</button>`+(S.tch?teacher(d,L):"")}
+function sched(){const d=S.sd??dow();return top("ตารางเรียน")+`<div class="chips">${[1,2,3,4,5].map(n=>ch(n==d,"sday",n,DAYS[n])).join("")}</div>${TT[d].map(cc).join("")}<h2>ตารางสอบ</h2>${EXAMS.map(ec).join("")}`}
+function bus(){return top("รถรับส่ง")+`<div class="map"><div class="road"></div><div class="stop" style="left:8%"></div><div class="stop" style="left:50%"></div><div class="stop" style="left:80%"></div><div class="bus">รถ 1</div></div><div class="card"><b>ป้ายถัดไป: คณะวิทยาศาสตร์</b><br><small>อีก 3 นาที (ตัวอย่างข้อมูล)</small></div><button class="btn" data-a="alert">แจ้งเตือนเมื่อรถใกล้ถึง</button>`}
+function ai(){return `<div class="top"><h1>น้องเสลา AI</h1></div>${S.chat.map(m=>`<div class="bub ${m[0]=="u"?"me":""}">${m[1]}</div>`).join("")}<div class="chips">${[["จองที่นั่งห้องสมุด","seat"],["จองห้องกลุ่ม","room"],["เช็กชื่อ","att"],["ตารางเรียน","sched"],["ยื่นคำร้อง","req"],["รถรับส่งมาตอนไหน","bus"],["แจ้งปัญหา","rep"]].map(c=>`<button class="chip" data-a="ask" data-v="${c[1]}" data-t="${c[0]}">${c[0]}</button>`).join("")}</div><div class="row"><input id="q" placeholder="พิมพ์คำถามถึงน้องเสลา" aria-label="พิมพ์ข้อความ"><button class="btn o" data-a="say">ส่ง</button></div>`}
+const stub=(t,p)=>`<div class="top"><h1>${t}</h1></div><div class="card">${p}</div>`;
+const esc=x=>x.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const CMT={talk:"พูดคุย",sell:"ซื้อขาย"};
+function comm(){const C=S.cm,L=C.posts.filter(p=>C.f=="all"||p.t==C.f);
+return `<div class="top"><h1>ชุมชน</h1></div><div class="chips">${[["all","ทั้งหมด"],["talk","พูดคุย"],["sell","ซื้อขาย"]].map(x=>ch(C.f==x[0],"cmf",x[0],x[1])).join("")}</div>
+<div class="card"><div class="chips">${ch(C.t=="talk","cmt","talk","พูดคุย")}${ch(C.t=="sell","cmt","sell","ขายของ")}</div><textarea id="cmx" aria-label="ข้อความโพสต์" placeholder="${C.t=="sell"?"ชื่อสินค้าและรายละเอียด":"อยากคุยเรื่องอะไรกับเพื่อน ๆ"}">${esc(C.txt)}</textarea>${C.t=="sell"?`<input id="cmp" class="mid card" inputmode="numeric" placeholder="ราคา (บาท)" aria-label="ราคา" value="${C.price}">`:""}<div class="row"><button class="btn o" data-a="cmpost">โพสต์</button></div></div>`+L.map(p=>`<div class="card"><div class="cd"><b>${p.who}</b><span class="bdg" style="background:${p.t=="sell"?"var(--g)":"var(--b)"}">${CMT[p.t]}</span></div><p>${p.text}</p>${p.t=="sell"?`<p><b>${p.price} บาท</b>${p.sold?" · ขายแล้ว":""}</p>`:""}<div class="row"><button class="btn ghost" data-a="cmlike" data-v="${p.id}">${p.liked?"ถูกใจแล้ว":"ถูกใจ"} ${p.likes}</button><button class="btn ghost" data-a="cmopen" data-v="${p.id}">ความคิดเห็น ${p.cm.length}</button>${p.t=="sell"&&p.who!="คุณ"&&!p.sold?`<button class="btn o" data-a="cmint" data-v="${p.id}">${p.int?"ทักผู้ขายแล้ว ✓":"สนใจ ทักผู้ขาย"}</button>`:""}${p.t=="sell"&&p.who=="คุณ"?`<button class="btn g" data-a="cmsold" data-v="${p.id}">${p.sold?"ยกเลิกขายแล้ว":"ขายแล้ว"}</button>`:""}</div>${C.open==p.id?p.cm.map(c=>`<div class="bub ${c[0]=="คุณ"?"me":""}"><small>${c[0]}</small><br>${c[1]}</div>`).join("")+`<div class="row"><input data-c="${p.id}" value="${esc(C.cin[p.id]||"")}" placeholder="เขียนความคิดเห็น" aria-label="เขียนความคิดเห็น"><button class="btn o" data-a="cmsend" data-v="${p.id}">ส่ง</button></div>`:""}</div>`).join("")}
+const SYS="คุณคือน้องเสลา ผู้ช่วย AI ในแอป SalaoVerse ของมหาวิทยาลัยนเรศวร ตอบเป็นภาษาไทย สุภาพ เป็นกันเอง กระชับ ตอบได้ทั้งเรื่องมหาวิทยาลัยและเรื่องทั่วไป เช่น การเรียน การใช้ชีวิต ความรู้ทั่วไป ถ้าเป็นข้อมูลเฉพาะของมหาวิทยาลัยที่ไม่แน่ใจ (ค่าเทอม ปฏิทินการศึกษา กฎระเบียบ) ให้บอกตรง ๆ ว่าไม่ทราบแน่ชัดและแนะนำให้ตรวจสอบกับหน่วยงานที่เกี่ยวข้อง ห้ามแต่งข้อมูล ฟีเจอร์ในแอป ได้แก่ จองที่นั่ง จองห้องกลุ่ม เช็กชื่อ ตารางเรียน คำร้อง แจ้งปัญหา รถรับส่ง ชุมชน กิจกรรม ถ้าถามถึงสิ่งเหล่านี้ให้แนะนำให้กดเมนูนั้น ตอบเป็นข้อความธรรมดา ไม่ใช้ markdown";
+let SM=null;
+async function aiAsk(q){const m=S.chat[S.chat.length-1],set=t=>{m[1]=esc(t).replace(/\n/g,"<br>");if(S.tab=="ai"&&!S.scr)draw()};
+try{if(!SM)SM=await claude.use("sample");if(!SM)throw 0;
+const hist=S.chat.slice(-9,-2).map(x=>(x[0]=="u"?"นิสิต: ":"น้องเสลา: ")+x[1].replace(/<br>/g,"\n")).join("\n");
+const r=await SM(SYS+"\n\nบทสนทนาก่อนหน้า:\n"+hist+"\n\nนิสิต: "+q+"\n\nตอบเป็นน้องเสลา:",{onText:({text})=>set(text),cache:false});set(r.text)}
+catch(e){set("ขออภัย ตอนนี้น้องเสลายังตอบคำถามนี้ไม่ได้ ลองกดหัวข้อด้านล่างเพื่อไปยังบริการที่ต้องการนะ")}
+S.busy=false;draw()}
+async function mkpdf(){try{const dl=await claude.use("downloads");if(!dl){toast("เครื่องนี้ยังดาวน์โหลดไม่ได้");return}
+const cv=await html2canvas($("#doc"),{scale:2,backgroundColor:"#ffffff"}),w=210,h=Math.max(cv.height*w/cv.width,60),pd=new window.jspdf.jsPDF({unit:"mm",format:[w,h]});
+pd.addImage(cv.toDataURL("image/jpeg",.92),"JPEG",0,0,w,h);
+await dl.save({filename:"SalaoVerse-"+S.rq.saved.no+".pdf",data:pd.output("arraybuffer")});toast("บันทึก PDF แล้ว")}catch(e){toast("ดาวน์โหลดไม่สำเร็จ")}}
+const SCR={act,seat,req,cal,rep,bus,room,att,sched};
+function draw(){const k=S.scr?SCR[S.scr]():S.tab=="home"?home():S.tab=="ai"?ai():S.tab=="me"?me():comm();
+$("#view").innerHTML=k;$("#nav").innerHTML=TABS.map(t=>`<button class="${S.tab==t[0]&&!S.scr?"on":""}" data-a="tab" data-v="${t[0]}"><i>${t[1]}</i>${t[2]}</button>`).join("");
+if(S.tab=="ai"&&!S.scr){const v=$("#view");v.scrollTop=v.scrollHeight}}
+const REPLY={seat:"เปิดหน้าจองที่นั่งให้แล้ว",room:"เปิดหน้าจองห้องกลุ่มให้แล้ว เลือกวัน เวลา และห้องได้เลย",att:"เปิดหน้าเช็กชื่อให้แล้ว",sched:"เปิดตารางเรียนและตารางสอบให้แล้ว",req:"เปิดหน้าคำร้องให้แล้ว",bus:"เปิดหน้ารถรับส่งให้แล้ว",rep:"เปิดหน้าแจ้งปัญหาให้แล้ว"};
+function ask(k,t){S.chat.push(["u",t],["b",REPLY[k]]);draw();setTimeout(()=>{S.scr=k;draw()},700)}
+document.addEventListener("input",e=>{const t=e.target;if(t.classList.contains("mid"))S.rm.ids[+t.dataset.i]=t.value.replace(/\D/g,"");if(t.id=="txt")S.txt=t.value;if(t.id=="rqc")S.rq.code=t.value;if(t.id=="rqn")S.rq.name=t.value;if(t.id=="cmx")S.cm.txt=t.value;if(t.id=="cmp")S.cm.price=t.value.replace(/\D/g,"");if(t.dataset.c)S.cm.cin[t.dataset.c]=t.value});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v,R=S.rm;
+if(S.scr=="rep"&&$("#txt"))S.txt=$("#txt").value;
+if(a=="tab"){S.tab=v;S.scr=null}else if(a=="go")S.scr=v;else if(a=="back")S.scr=null;
+else if(a=="floor"){S.floor=+v;S.seat=null;S.booked=false}else if(a=="pick"){S.seat=+v}
+else if(a=="book"){S.booked=true;toast("จองที่นั่งแล้ว")}else if(a=="cancel"){S.booked=false;S.seat=null}
+else if(a=="send")S.rq.form=true;else if(a=="rqback")S.rq.form=false;else if(a=="pdf"){mkpdf();return}
+else if(a=="rqsave"){const Q=S.rq;if(!Q.code.trim()||!Q.name.trim()){toast("กรอกรหัสวิชาและชื่อวิชาให้ครบ");return}Q.saved={no:"RQ-"+Math.floor(1000+Math.random()*9000),date:new Date().toLocaleDateString("th-TH",{day:"numeric",month:"long",year:"numeric"}),code:esc(Q.code.trim()),name:esc(Q.name.trim())};S.req=1;toast("บันทึกแล้ว ระบบสร้างเอกสารให้")}
+else if(a=="next")S.req++;else if(a=="reset"){S.req=-1;S.rq={form:false,code:"",name:"",saved:null}}
+else if(a=="cat")S.cat=v;else if(a=="pin")S.pin=!S.pin;else if(a=="submit"){S.rep=0;toast("ส่งเรื่องแล้ว")}
+else if(a=="rnext")S.rep++;else if(a=="rreset"){S.rep=-1;S.cat=null;S.txt="";S.pin=false}
+else if(a=="join"){S.joined[v]=!S.joined[v];toast(S.joined[v]?"เข้าร่วมกิจกรรมแล้ว":"ยกเลิกแล้ว")}
+else if(a=="invite"){if(S.inv.some(x=>x[0]=="คุณ"&&x[1]==+v))toast("คุณชวนกิจกรรมนี้ไปแล้ว");else{S.inv.unshift(["คุณ",+v,"ชวนเพื่อนร่วมกิจกรรมนี้"]);toast("โพสต์คำชวนแล้ว")}}
+else if(a=="ask2"){S.ask[v]=!S.ask[v];toast(S.ask[v]?"ส่งคำขอไปด้วยแล้ว":"ยกเลิกคำขอแล้ว")}
+else if(a=="vote")S.vote=S.vote==+v?null:+v;else if(a=="alert")toast("เปิดการแจ้งเตือนแล้ว");
+else if(a=="rd"){R.d=+v;R.slot=null;R.room=null}else if(a=="rlib"){R.lib=+v;R.slot=null;R.room=null}
+else if(a=="rslot"){R.slot=+v;R.room=null}else if(a=="rpick"){R.room=+v;R.ids=[]}
+else if(a=="rbook"){const n=RMS[R.room][1]-1,ids=Array.from({length:n},(_,i)=>R.ids[i]||"");
+if(ids.some(x=>!/^\d{8}$/.test(x))||new Set([...ids,SID]).size<n+1){toast("กรอกรหัสนิสิต 8 หลักให้ครบและไม่ซ้ำกัน");return}
+S.bk.push({lib:R.lib,d:R.d,slot:R.slot,room:R.room,owner:SID,m:[SID,...ids],in:false});S.rm={d:0,lib:0,slot:null,room:null,ids:[]};toast("จองแล้ว ส่งรายการให้ผู้ใช้ห้องทุกคน")}
+else if(a=="checkin"){const k=S.bk[+v];k.in=true;k.code=String(Math.floor(100000+Math.random()*900000));toast("เช็กอินสำเร็จ")}
+else if(a=="att"){const n=new Date();S.att[v]=n.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"});toast("เช็กชื่อแล้ว")}
+else if(a=="tch")S.tch=!S.tch;else if(a=="sday")S.sd=+v;
+else if(a=="cmf")S.cm.f=v;else if(a=="cmt")S.cm.t=v;
+else if(a=="cmpost"){const C=S.cm,x=C.txt.trim();if(!x||(C.t=="sell"&&!C.price)){toast(C.t=="sell"?"กรอกรายละเอียดและราคา":"พิมพ์ข้อความก่อนโพสต์");return}
+C.posts.unshift({id:Date.now(),who:"คุณ",t:C.t,text:esc(x),price:C.price,likes:0,liked:false,cm:[]});C.txt="";C.price="";toast("โพสต์แล้ว")}
+else if(a=="cmlike"){const q=S.cm.posts.find(x=>x.id==v);q.liked=!q.liked;q.likes+=q.liked?1:-1}
+else if(a=="cmopen")S.cm.open=S.cm.open==v?null:+v;
+else if(a=="cmsend"){const q=S.cm.posts.find(x=>x.id==v),x=(S.cm.cin[v]||"").trim();if(!x)return;q.cm.push(["คุณ",esc(x)]);S.cm.cin[v]=""}
+else if(a=="cmint"){S.cm.posts.find(x=>x.id==v).int=true;toast("ส่งข้อความหาผู้ขายแล้ว")}
+else if(a=="cmsold"){const q=S.cm.posts.find(x=>x.id==v);q.sold=!q.sold}
+else if(a=="ask"){ask(v,b.dataset.t);return}
+else if(a=="say"){const q=$("#q").value.trim();if(!q||S.busy)return;S.chat.push(["u",esc(q)],["b","…"]);S.busy=true;draw();aiAsk(q);return}
+draw();if(["go","back","tab"].includes(a)&&!(S.tab=="ai"&&!S.scr))$("#view").scrollTop=0});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.id=="q")document.querySelector('[data-a="say"]').click();if(e.key=="Enter"&&e.target.dataset.c)document.querySelector(`[data-a="cmsend"][data-v="${e.target.dataset.c}"]`).click()});
+draw();
+})();
+</script>
+</body>
+</html>
